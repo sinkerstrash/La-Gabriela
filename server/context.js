@@ -15,7 +15,7 @@ const env = (k) => (process.env[k] || '').trim();
 export function readEnv() {
   return {
     supabaseUrl: env('SUPABASE_URL'),
-    supabaseServiceKey: env('SUPABASE_SERVICE_ROLE_KEY'),
+    supabaseServiceKey: env('SUPABASE_SERVICE_ROLE_KEY') || env('SUPABASE_SERVICE_KEY') || env('SUPABASE_SECRET_KEY'),
     supabaseAnonKey: env('SUPABASE_ANON_KEY'),
     anthropicKey: env('ANTHROPIC_API_KEY'),
     anthropicModel: env('ANTHROPIC_MODEL') || 'claude-sonnet-5-5',
