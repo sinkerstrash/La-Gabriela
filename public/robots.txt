@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /reserva/
+Disallow: /api/
+Sitemap: https://www.lagabrielajerez.es/sitemap.xml
