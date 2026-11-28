@@ -48,23 +48,23 @@ export default function PublicLayout() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-niebla bg-marfil/95 backdrop-blur">
+      <header className="sticky top-0 z-40 bg-turquesa shadow-[0_2px_12px_rgba(3,52,65,.25)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
-          <Link to="/" className="flex items-center" aria-label="La Gabriela, inicio"><Logo className="h-14 sm:h-16" /></Link>
+          <Link to="/" className="flex items-center" aria-label="La Gabriela, inicio"><Logo onDark className="h-14 sm:h-16" /></Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
             {NAV.map(([to, label]) => (
-              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('rounded-full px-3 py-2 text-sm font-semibold transition', isActive ? 'bg-turquesa-50 text-turquesa-800' : 'text-carbon/80 hover:text-turquesa-700')}>{label}</NavLink>
+              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('rounded-full px-3 py-2 text-sm font-semibold transition', isActive ? 'bg-white/15 text-oro' : 'text-marfil/90 hover:text-oro')}>{label}</NavLink>
             ))}
           </nav>
           <div className="flex items-center gap-2">
             <Button as={Link} to="/reservas" size="sm" className="hidden xs:inline-flex">Reservar</Button>
-            <button className="rounded-full p-2 text-turquesa-800 hover:bg-niebla lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menú">{open ? <Icon.X className="h-6 w-6" /> : <Icon.Menu className="h-6 w-6" />}</button>
+            <button className="rounded-full p-2 text-marfil hover:bg-white/10 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menú">{open ? <Icon.X className="h-6 w-6" /> : <Icon.Menu className="h-6 w-6" />}</button>
           </div>
         </div>
         {open && (
-          <nav className="border-t border-niebla bg-marfil px-4 pb-4 lg:hidden" aria-label="Móvil">
+          <nav className="border-t border-white/15 bg-turquesa px-4 pb-4 lg:hidden" aria-label="Móvil">
             {NAV.map(([to, label]) => (
-              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('block border-b border-niebla py-3 font-serif text-xl', isActive ? 'text-turquesa-700' : 'text-carbon')}>{label}</NavLink>
+              <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('block border-b border-white/15 py-3 font-serif text-xl', isActive ? 'text-oro' : 'text-marfil')}>{label}</NavLink>
             ))}
             <div className="mt-4 grid grid-cols-2 gap-2">
               <Button as={Link} to="/reservas">Reservar mesa</Button>

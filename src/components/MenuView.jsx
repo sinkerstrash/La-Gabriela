@@ -52,7 +52,7 @@ export default function MenuView({ menu, loading, error, lang = 'es', variant = 
   return (
     <div>
       {/* Categorías */}
-      <div className={cx('sticky z-30 -mx-4 border-b border-niebla bg-marfil/95 px-4 backdrop-blur', variant === 'qr' ? 'top-[57px]' : 'top-[64px] sm:top-[76px]')}>
+      <div className={cx('sticky z-30 -mx-4 border-b border-niebla bg-marfil/95 px-4 backdrop-blur', variant === 'qr' ? 'top-[64px]' : 'top-[76px] sm:top-[84px]')}>
         <div className="no-scrollbar flex gap-2 overflow-x-auto py-2.5" role="tablist">
           {[{ id: 'all', names: { [lang]: t.all } }, ...cats].map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id} onClick={() => setCat(c.id)}

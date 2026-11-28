@@ -28,9 +28,9 @@ function Login({ onDone }) {
     try { const r = await api.auth.login({ email, password }); session.set(r.token); onDone(); } catch (ex) { setErr(ex); } finally { setBusy(false); }
   };
   return (
-    <div className="flex min-h-screen items-center justify-center bg-turquesa p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-turquesa p-4">
+      <Logo onDark className="h-24" />
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-3xl bg-marfil p-6 shadow-2xl">
-        <div className="flex justify-center"><Logo className="h-16" /></div>
         <h1 className="text-center font-serif text-3xl font-semibold text-turquesa-800">Panel del restaurante</h1>
         <Field label="Correo"><Input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="personal@lagabriela.es" /></Field>
         <Field label="Contraseña"><Input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required /></Field>
@@ -73,7 +73,7 @@ export default function AdminLayout() {
     <AdminCtx.Provider value={{ me, integrations: integ, refreshMe: () => setTick(tick + 1) }}>
       <div className="min-h-screen bg-[#f6f8f8] text-carbon lg:flex">
         <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-turquesa-800 text-marfil lg:flex">
-          <div className="p-4"><div className="rounded-2xl bg-marfil p-2"><Logo className="mx-auto h-12" /></div></div>
+          <div className="p-4"><Logo onDark className="mx-auto h-16" /></div>
           <nav className="flex-1 space-y-1 px-3">
             {NAV.map(([to, label, I, end]) => (
               <NavLink key={to} to={to} end={end} className={({ isActive }) => cx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition', isActive ? 'bg-oro text-carbon' : 'hover:bg-white/10')}>
@@ -91,8 +91,8 @@ export default function AdminLayout() {
         </aside>
 
         <div className="min-w-0 flex-1 pb-20 lg:pb-0">
-          <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-niebla bg-white/95 px-4 py-2.5 backdrop-blur lg:hidden">
-            <Logo className="h-9" />
+          <header className="sticky top-0 z-30 flex items-center justify-between gap-2 bg-turquesa-800 px-4 py-2 text-marfil lg:hidden">
+            <Logo onDark className="h-10" />
             <div className="flex items-center gap-1">
               <Link to="/admin/actividad" className="relative rounded-full p-2" aria-label="Avisos"><Icon.Bell />{unread > 0 && <span className="absolute right-0.5 top-0.5 h-4 min-w-4 rounded-full bg-oro px-1 text-[10px] font-bold">{unread}</span>}</Link>
               <button onClick={logout} className="rounded-full p-2" aria-label="Salir"><Icon.Logout /></button>
