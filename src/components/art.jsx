@@ -6,15 +6,16 @@ export const asset = (p) => (p && p.startsWith('/') ? import.meta.env.BASE_URL +
 
 // El logotipo NO se redibuja: se carga el archivo original. Colócalo en
 // public/brand/logo-la-gabriela.png (o .jpg) o indica otra URL en VITE_LOGO_URL.
-const LOGO_SOURCES = [
+// Logotipo original (extraído de la carta impresa del restaurante): amarillo sobre turquesa.
+// Sobre fondo turquesa se usa la versión con transparencia.
+const sources = (onDark) => [
   import.meta.env.VITE_LOGO_URL,
-  asset('/brand/logo-la-gabriela.png'),
-  asset('/brand/logo-la-gabriela.jpg'),
-  'https://www.tictactoc21.com/storage/empresas/August2022/D49TmM8BOrIZnYrk1K1f.jpg',
+  asset(onDark ? '/brand/logo-la-gabriela-transparente.png' : '/brand/logo-la-gabriela.png'),
 ].filter(Boolean);
 
 export function Logo({ className = 'h-12', onDark = false }) {
   const [i, setI] = useState(0);
+  const LOGO_SOURCES = sources(onDark);
   if (i >= LOGO_SOURCES.length) {
     // Sin archivo disponible: se muestra solo el nombre en texto (no es una versión del logo)
     return <span className={`font-serif text-2xl font-semibold leading-none ${onDark ? 'text-marfil' : 'text-turquesa-700'}`} title="Logotipo original pendiente de cargar">La Gabriela</span>;
@@ -24,7 +25,7 @@ export function Logo({ className = 'h-12', onDark = false }) {
       src={LOGO_SOURCES[i]}
       alt="La Gabriela"
       onError={() => setI(i + 1)}
-      className={`${className} w-auto object-contain`}
+      className={`${className} w-auto object-contain ${onDark ? '' : 'rounded-lg'}`}
       style={{ aspectRatio: 'auto' }}
     />
   );

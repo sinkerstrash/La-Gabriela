@@ -50,7 +50,7 @@ export default function PublicLayout() {
 
       <header className="sticky top-0 z-40 border-b border-niebla bg-marfil/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
-          <Link to="/" className="flex items-center" aria-label="La Gabriela, inicio"><Logo className="h-11 sm:h-14" /></Link>
+          <Link to="/" className="flex items-center" aria-label="La Gabriela, inicio"><Logo className="h-14 sm:h-16" /></Link>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
             {NAV.map(([to, label]) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('rounded-full px-3 py-2 text-sm font-semibold transition', isActive ? 'bg-turquesa-50 text-turquesa-800' : 'text-carbon/80 hover:text-turquesa-700')}>{label}</NavLink>
