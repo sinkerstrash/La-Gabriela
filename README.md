@@ -32,7 +32,7 @@ server/      Solo servidor (claves aquí)
   whatsapp.js      WhatsApp Business Cloud API: firma, envío, plantillas, comprobación
   claude.js        Agente Claude con tool use + traducción automática de descripciones
   auth.js          Supabase Auth / contraseña de entorno / demo
-api/[...path].js Única función serverless de Vercel
+api/index.js     Única función serverless de Vercel
 supabase/schema.sql  Tablas, RLS, inserción atómica de reservas
 src/         React + Tailwind (web, carta QR, panel cargado aparte)
 ```

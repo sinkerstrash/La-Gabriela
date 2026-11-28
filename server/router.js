@@ -187,7 +187,10 @@ export default async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   try {
     const url = new URL(req.url, 'http://x');
-    const path = url.pathname.replace(/^\/api/, '') || '/';
+    // En Vercel todas las rutas /api/* se reescriben a /api/index?__path=…
+    const rewritten = url.searchParams.get('__path');
+    url.searchParams.delete('__path');
+    const path = rewritten !== null ? '/' + rewritten.replace(/^\/+/, '') : url.pathname.replace(/^\/api/, '') || '/';
     const route = routes.find((r) => r.method === req.method && r.re.test(path));
     if (!route) throw new AppError('no_encontrado', 'Ruta no encontrada', 404);
     const params = {};
