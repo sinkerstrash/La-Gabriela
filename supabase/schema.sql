@@ -61,6 +61,7 @@ create table if not exists products (
   is_demo boolean not null default false,
   updated_at timestamptz not null default now()
 );
+create index if not exists products_category_idx on products(category_id);
 
 create table if not exists conversations (
   id text primary key,
@@ -140,7 +141,7 @@ alter table admin_users enable row level security;
 -- comprobar que ninguna de esas mesas está ocupada en un tramo solapado.
 -- Dos solicitudes simultáneas nunca pueden quedarse con la misma mesa.
 -- ---------------------------------------------------------------------
-create or replace function _minutes(t text) returns int language sql immutable as $$
+create or replace function _minutes(t text) returns int language sql immutable set search_path = public as $$
   select split_part(t, ':', 1)::int * 60 + split_part(t, ':', 2)::int
 $$;
 
@@ -201,8 +202,10 @@ begin
   return r;
 end $$;
 
-revoke all on function insert_reservation_checked(jsonb, int) from anon, authenticated;
-revoke all on function update_reservation_checked(text, jsonb, int) from anon, authenticated;
+revoke all on function insert_reservation_checked(jsonb, int) from public, anon, authenticated;
+revoke all on function update_reservation_checked(text, jsonb, int) from public, anon, authenticated;
+grant execute on function insert_reservation_checked(jsonb, int) to service_role;
+grant execute on function update_reservation_checked(text, jsonb, int) to service_role;
 
 -- Retención: borrar conversaciones antiguas (también se lanza desde /api/cron/retention)
 create or replace function purge_conversations_before(p_before timestamptz)
@@ -213,7 +216,8 @@ begin
   get diagnostics n = row_count;
   return n;
 end $$;
-revoke all on function purge_conversations_before(timestamptz) from anon, authenticated;
+revoke all on function purge_conversations_before(timestamptz) from public, anon, authenticated;
+grant execute on function purge_conversations_before(timestamptz) to service_role;
 
 -- Almacenamiento de fotos de la carta (bucket público de solo lectura)
 insert into storage.buckets (id, name, public) values ('carta', 'carta', true) on conflict (id) do nothing;
